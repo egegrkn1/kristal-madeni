@@ -1,0 +1,51 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <title>Kristal Madeni</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="game">
+    <header>
+      <h1>💎 KRİSTAL MADENİ</h1>
+      <p>Madeni keşfet, zenginliğini büyüt!</p>
+    </header>
+
+    <section class="stats">
+      <div class="stat">
+        <span>💰 Paran</span>
+        <strong id="money">0</strong>
+      </div>
+      <div class="stat">
+        <span>⛏️ Vuruş başına</span>
+        <strong id="power">1</strong>
+      </div>
+      <div class="stat">
+        <span>🏆 İtibarın</span>
+        <strong id="reputation">0</strong>
+      </div>
+    </section>
+
+    <main>
+      <div id="crystal" role="button" tabindex="0" aria-label="Kristale vur">
+        💎
+      </div>
+      <p class="hint">Kristale dokunarak para kazan!</p>
+      <p id="message">Madene hoş geldin!</p>
+    </main>
+
+    <section class="shop">
+      <h2>⛏️ Kazma Dükkanı</h2>
+      <button id="buyPickaxe">Taş Kazma — 50 💰</button>
+      <button id="buyDrill">Otomatik Matkap — 250 💰</button>
+      <button id="buyLaser">Lazer — 1000 💰</button>
+    </section>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
