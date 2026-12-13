@@ -1,51 +1,92 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="tr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#101827">
-  <title>Kristal Madeni</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <meta name="theme-color" content="#10152b">
+  <title>Kristal Clicker 3D</title>
+  <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div id="game">
+  <main class="app">
     <header>
-      <h1>💎 KRİSTAL MADENİ</h1>
-      <p>Madeni keşfet, zenginliğini büyüt!</p>
+      <div class="eyebrow">3D CLICKER</div>
+      <h1>KRİSTAL MADENİ</h1>
+      <div class="wallet"><span>◆</span><strong id="coins">0</strong><small>KRİSTAL</small></div>
     </header>
 
-    <section class="stats">
-      <div class="stat">
-        <span>💰 Paran</span>
-        <strong id="money">0</strong>
-      </div>
-      <div class="stat">
-        <span>⛏️ Vuruş başına</span>
-        <strong id="power">1</strong>
-      </div>
-      <div class="stat">
-        <span>🏆 İtibarın</span>
-        <strong id="reputation">0</strong>
-      </div>
+    <section class="scene-wrap" aria-label="3D kristal tıklama alanı">
+      <div id="scene"></div>
+      <div class="tap-hint">KRİSTALE DOKUN</div>
+      <div id="floaters" aria-hidden="true"></div>
     </section>
 
-    <main>
-      <div id="crystal" role="button" tabindex="0" aria-label="Kristale vur">
-        💎
-      </div>
-      <p class="hint">Kristale dokunarak para kazan!</p>
-      <p id="message">Madene hoş geldin!</p>
-    </main>
+    <section class="stats">
+      <div><small>DOKUNMA DEĞERİ</small><strong id="power">1</strong></div>
+      <div><small>SANİYEDE GELİR</small><strong id="income">0</strong></div>
+      <div><small>TOPLAM DOKUNUŞ</small><strong id="taps">0</strong></div>
+    </section>
+
+    <section class="stats extra-stats">
+      <div><small>İTİBAR</small><strong id="reputation">0</strong></div>
+      <div><small>OYUNCU SEVİYESİ</small><strong id="level">1</strong></div>
+      <div><small>TOPLAM SERVET</small><strong id="netWorth">0</strong></div>
+    </section>
 
     <section class="shop">
-      <h2>⛏️ Kazma Dükkanı</h2>
-      <button id="buyPickaxe">Taş Kazma — 50 💰</button>
-      <button id="buyDrill">Otomatik Matkap — 250 💰</button>
-      <button id="buyLaser">Lazer — 1000 💰</button>
+      <div class="shop-title"><div><small>GÜCÜNÜ ARTIR</small><h2>Kazma dükkânı</h2></div><span class="shop-tag">DAHA ÇOK KAZAN</span></div>
+      <div class="pickaxe-card">
+        <div class="pickaxe-art" id="pickaxeArt">⛏️</div>
+        <div class="pickaxe-info">
+          <b id="pickaxeName">Tahta Kazma</b>
+          <small id="pickaxeDesc">Başlangıç ekipmanın</small>
+          <small>Tek vuruş: <strong id="hitValue">1</strong> ◆</small>
+        </div>
+      </div>
+      <button class="upgrade" id="pickaxe">
+        <span class="upgrade-icon">🛠️</span>
+        <span class="upgrade-copy"><b id="pickaxeUpgradeName">Kazmayı geliştir</b><small id="pickaxeUpgradeDesc">Vuruş başına kazancını artır</small></span>
+        <span class="upgrade-price"><b id="pickaxePrice">25</b><small>◆ AL</small></span>
+      </button>
+      <button class="upgrade" id="drill">
+        <span class="upgrade-icon">⚙️</span>
+        <span class="upgrade-copy"><b>Otomatik Matkap</b><small>Saniyede sürekli kristal üretir</small></span>
+        <span class="upgrade-price"><b id="drillPrice">100</b><small>◆ AL</small></span>
+      </button>
+      <button class="upgrade" id="laser">
+        <span class="upgrade-icon">💠</span>
+        <span class="upgrade-copy"><b>Lazer Kesici</b><small>Tek vuruş gücünü büyük ölçüde artırır</small></span>
+        <span class="upgrade-price"><b id="laserPrice">500</b><small>◆ AL</small></span>
+      </button>
     </section>
-  </div>
 
-  <script src="game.js"></script>
+    <section class="shop">
+      <div class="shop-title"><div><small>GÜNLÜK HEDEFLER</small><h2>Maden görevleri</h2></div><span class="shop-tag">ÖDÜL KAZAN</span></div>
+      <div class="mission" id="tapMission"><span>👆</span><div><b>Usta madenci</b><small id="tapMissionText">50 kez kristale dokun</small><div class="progress"><i id="tapProgress"></i></div></div><strong id="tapReward">+100</strong></div>
+      <div class="mission" id="earnMission"><span>💎</span><div><b>Kristal koleksiyoncusu</b><small id="earnMissionText">500 kristal kazan</small><div class="progress"><i id="earnProgress"></i></div></div><strong id="earnReward">+250</strong></div>
+    </section>
+
+    <section class="shop">
+      <div class="shop-title"><div><small>YAŞAM TARZI</small><h2>Evler ve arabalar</h2></div><span class="shop-tag">İTİBAR KAZAN</span></div>
+      <p class="section-note">Madeninden kazandığın kristallerle yaşamını yükselt. Her satın alma itibarını ve oyuncu seviyeni artırır.</p>
+      <div id="assetsList"></div>
+    </section>
+
+    <section class="shop">
+      <div class="shop-title"><div><small>UZUN VADELİ HEDEF</small><h2>Prestij madeni</h2></div><span class="shop-tag">YENİDEN BAŞLA</span></div>
+      <p class="section-note">Yeterli itibar kazandığında madeni yeniden başlatarak kalıcı kazanç çarpanı elde edebilirsin. Kristallerin sıfırlanır; prestij bonusun kalır.</p>
+      <button class="upgrade" id="prestige">
+        <span class="upgrade-icon">👑</span>
+        <span class="upgrade-copy"><b>Prestij kazan</b><small id="prestigeDesc">Gereken itibar: 500</small></span>
+        <span class="upgrade-price"><b id="prestigeBonus">x1</b><small>ÇARPAN</small></span>
+      </button>
+    </section>
+    <footer>İlerleme ve satın alımlar bu cihazda otomatik kaydedilir. Oyun içi para gerçek para değildir.</footer>
+  </main>
+  <script type="module" src="game.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+  </script>
 </body>
 </html>

@@ -1,0 +1,9 @@
+{
+  "name": "Kristal Madeni 3D",
+  "short_name": "Kristal Clicker",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#10152b",
+  "theme_color": "#10152b",
+  "description": "3D kristal tıklama oyunu"
+}
